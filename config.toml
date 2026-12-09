@@ -1,0 +1,4 @@
+language = "ja-jp"
+
+[genshin]
+feed.json.path = "feed.json"

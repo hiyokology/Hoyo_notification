@@ -1,0 +1,13 @@
+name: webhook-test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl --fail-with-body -sS \
+            -H "Content-Type: application/json" \
+            -d '{"content":"テストだよ！"}' \
+            "$WEBHOOK_URL"

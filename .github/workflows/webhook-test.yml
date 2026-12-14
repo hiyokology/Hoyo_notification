@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - env:
-          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
           curl --fail-with-body -sS \
             -H "Content-Type: application/json" \

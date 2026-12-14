@@ -15,7 +15,7 @@ def save(s):
 
 def post(text):
     while True:
-        r = requests.post(webhook, json={"content": text}, timeout=15)
+        r = requests.post(webhook, json={"content": text, "flags": 4096}, timeout=15)
         if r.status_code == 429:
             time.sleep(float(r.json().get("retry_after", 2)))
             continue
